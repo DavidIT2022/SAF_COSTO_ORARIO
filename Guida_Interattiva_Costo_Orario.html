@@ -1,0 +1,2256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guida Didattica - Sistema di Contabilità Analitica | SAF</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #B8293D;
+            --primary-dark: #8B1E2F;
+            --primary-light: #D44A5C;
+            --secondary-color: #2C3E50;
+            --accent-color: #E74C3C;
+            --bg-color: #FAFAFA;
+            --text-color: #333333;
+            --text-light: #555555;
+            --card-bg: #FFFFFF;
+            --border-color: #E0E0E0;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --code-bg: #F5F5F5;
+            --success-color: #27AE60;
+            --warning-color: #F39C12;
+            --info-color: #3498DB;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            font-size: 18px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo-container img {
+            height: 80px;
+            background: white;
+            border-radius: 12px;
+            padding: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-title h1 { font-size: 1.6rem; font-weight: 600; }
+        .header-title p { font-size: 1rem; opacity: 0.95; }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 110px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--border-color);
+            z-index: 999;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0%;
+            transition: width 0.2s;
+        }
+
+        /* Navigation */
+        .nav-sidebar {
+            position: fixed;
+            top: 115px;
+            left: 0;
+            width: 300px;
+            height: calc(100vh - 115px);
+            background: var(--card-bg);
+            border-right: 1px solid var(--border-color);
+            overflow-y: auto;
+            padding: 20px 0;
+            z-index: 998;
+        }
+
+        .nav-section { margin-bottom: 15px; }
+
+        .nav-section-title {
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.2s;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-color);
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+        }
+
+        .nav-link.active {
+            background: rgba(184, 41, 61, 0.1);
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .nav-link i { width: 22px; text-align: center; font-size: 1.1rem; }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 300px;
+            margin-top: 115px;
+            padding: 40px 50px;
+            max-width: calc(100% - 300px);
+        }
+
+        .content-wrapper { max-width: 1100px; margin: 0 auto; }
+
+        /* Sections */
+        .section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 35px 40px;
+            margin-bottom: 35px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 30px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .section-title h2 {
+            font-size: 1.8rem;
+            color: var(--secondary-color);
+            margin-bottom: 6px;
+        }
+
+        .section-title p { font-size: 1.1rem; color: var(--text-light); }
+
+        /* Instructor Card */
+        .instructor-card {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 35px;
+            display: flex;
+            gap: 35px;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .instructor-photo {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid rgba(255,255,255,0.3);
+            object-fit: cover;
+        }
+
+        .instructor-info h3 { font-size: 2rem; margin-bottom: 12px; }
+        .instructor-info p { opacity: 0.95; margin-bottom: 18px; line-height: 1.8; font-size: 1.1rem; }
+
+        .linkedin-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+
+        .linkedin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Accordion */
+        .accordion {
+            margin-bottom: 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            background: var(--bg-color);
+            padding: 18px 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .accordion-header:hover { background: rgba(184, 41, 61, 0.05); }
+
+        .accordion-header.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .accordion-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .accordion-header.active .accordion-icon {
+            background: white;
+            color: var(--primary-color);
+        }
+
+        .accordion-title { flex: 1; font-weight: 600; }
+
+        .accordion-arrow { transition: transform 0.3s; }
+
+        .accordion-header.active .accordion-arrow { transform: rotate(180deg); }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: var(--card-bg);
+        }
+
+        .accordion-content.open { max-height: 8000px; }
+
+        .accordion-body { padding: 25px; font-size: 1.05rem; }
+
+        /* Tables */
+        .table-container { overflow-x: auto; margin: 22px 0; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+
+        th {
+            background: var(--primary-color);
+            color: white;
+            padding: 14px 18px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        td {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1rem;
+        }
+
+        tr:hover { background: rgba(184, 41, 61, 0.03); }
+
+        /* Code blocks */
+        .code-block {
+            background: var(--code-bg);
+            border-radius: 10px;
+            padding: 22px;
+            margin: 18px 0;
+            overflow-x: auto;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .code-block pre {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #FFF5F5, #FFF0F0);
+            border: 2px solid var(--primary-light);
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin: 18px 0;
+        }
+
+        .formula-label {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .formula-content {
+            font-family: 'Consolas', monospace;
+            font-size: 1.05rem;
+        }
+
+        /* Tooltips */
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            border-bottom: 2px dotted var(--primary-color);
+            cursor: help;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 320px;
+            background: var(--secondary-color);
+            color: white;
+            text-align: left;
+            border-radius: 10px;
+            padding: 14px 18px;
+            position: absolute;
+            z-index: 100;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .tooltip:hover .tooltip-text { visibility: visible; opacity: 1; }
+
+        /* Info boxes */
+        .info-box {
+            padding: 22px;
+            border-radius: 10px;
+            margin: 22px 0;
+            display: flex;
+            gap: 18px;
+            font-size: 1.05rem;
+        }
+
+        .info-box-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+        .info-box.theory {
+            background: linear-gradient(135deg, #EBF5FB, #D6EAF8);
+            border-left: 5px solid var(--info-color);
+        }
+
+        .info-box.theory .info-box-icon { color: var(--info-color); }
+
+        .info-box.example {
+            background: linear-gradient(135deg, #E8F8F5, #D1F2EB);
+            border-left: 5px solid var(--success-color);
+        }
+
+        .info-box.example .info-box-icon { color: var(--success-color); }
+
+        .info-box.warning {
+            background: linear-gradient(135deg, #FEF9E7, #FCF3CF);
+            border-left: 5px solid var(--warning-color);
+        }
+
+        .info-box.warning .info-box-icon { color: var(--warning-color); }
+
+        /* Diagram */
+        .diagram {
+            background: var(--bg-color);
+            border-radius: 10px;
+            padding: 28px;
+            margin: 22px 0;
+            text-align: center;
+        }
+
+        .diagram-title {
+            font-weight: 600;
+            margin-bottom: 22px;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .flow-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .flow-box {
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+            padding: 14px 28px;
+            min-width: 220px;
+            font-size: 1rem;
+        }
+
+        .flow-arrow { color: var(--primary-color); font-size: 1.8rem; }
+
+        .flow-row {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .flow-box.highlight { background: var(--primary-color); color: white; }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .badge-primary { background: var(--primary-color); color: white; }
+        .badge-info { background: var(--info-color); color: white; }
+        .badge-success { background: var(--success-color); color: white; }
+
+        .chapter-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+
+        h4 { font-size: 1.25rem; margin: 22px 0 14px; color: var(--secondary-color); }
+        h5 { font-size: 1.1rem; margin: 18px 0 12px; color: var(--primary-dark); }
+
+        ul, ol { margin: 14px 0 14px 30px; }
+        li { margin-bottom: 10px; }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: var(--shadow);
+            z-index: 997;
+        }
+
+        .scroll-top.visible { display: flex; }
+        .scroll-top:hover { transform: translateY(-3px); }
+
+        /* Print styles */
+        @media print {
+            .header, .nav-sidebar, .progress-container, .scroll-top { display: none !important; }
+            .main-content { margin-left: 0 !important; margin-top: 0 !important; max-width: 100% !important; }
+            .section { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
+            .accordion-content { max-height: none !important; }
+        }
+
+        @media (max-width: 1024px) {
+            .nav-sidebar { display: none; }
+            .main-content { margin-left: 0; max-width: 100%; }
+        }
+
+        @media (max-width: 768px) {
+            .instructor-card { flex-direction: column; text-align: center; }
+            .header-content { flex-direction: column; gap: 15px; }
+            .flow-row { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-container">
+                <img src="Immagini/logo saf.png" alt="SAF - Scuola di Alta Formazione">
+                <div class="header-title">
+                    <h1>Controllo di Gestione - Ed. IX 2026</h1>
+                    <p>Sistema di Contabilità Analitica per Centri di Costo</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- Navigation Sidebar -->
+    <nav class="nav-sidebar" id="navSidebar">
+        <div class="nav-section">
+            <div class="nav-section-title">Introduzione</div>
+            <a href="#instructor" class="nav-link"><i class="fas fa-user-tie"></i> Il Docente</a>
+            <a href="#metodologia" class="nav-link"><i class="fas fa-route"></i> Metodo Didattico</a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">Parte I - Output</div>
+            <a href="#cap1" class="nav-link"><i class="fas fa-chart-line"></i> Cap. 1: Analisi Commessa</a>
+            <a href="#cap2" class="nav-link"><i class="fas fa-keyboard"></i> Cap. 2: Input Analisi</a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">Parte II - Dati di Base</div>
+            <a href="#cap3" class="nav-link"><i class="fas fa-database"></i> Cap. 3: Dati Contabili</a>
+            <a href="#cap4" class="nav-link"><i class="fas fa-industry"></i> Cap. 4: Cespiti e Ammortamenti</a>
+            <a href="#cap5" class="nav-link"><i class="fas fa-bolt"></i> Cap. 5: Consumi Energetici</a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">Parte III - Centri di Costo</div>
+            <a href="#cap6" class="nav-link"><i class="fas fa-sitemap"></i> Cap. 6: Budget CDC</a>
+            <a href="#cap7" class="nav-link"><i class="fas fa-exchange-alt"></i> Cap. 7: Ribaltamenti</a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">Parte IV - Tassi</div>
+            <a href="#cap8" class="nav-link"><i class="fas fa-calculator"></i> Cap. 8: Parametri Analisi</a>
+        </div>
+        <div class="nav-section">
+            <div class="nav-section-title">Appendici</div>
+            <a href="#glossario" class="nav-link"><i class="fas fa-book"></i> Glossario</a>
+            <a href="#verifica" class="nav-link"><i class="fas fa-question-circle"></i> Domande Verifica</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-wrapper">
+
+            <!-- Instructor Card -->
+            <section id="instructor" class="instructor-card">
+                <img src="Immagini/david-bianconi_1500x1500.png" alt="David Bianconi" class="instructor-photo">
+                <div class="instructor-info">
+                    <h3>Dott. David Bianconi</h3>
+                    <p>Mi occupo da sempre di Controllo di Gestione e Finanza Aziendale, sono abilitato alla professione di Dottore Commercialista. Nel 2021 ho ottenuto la certificazione Microsoft MCSA per BI Reporting. Sono speaker per eventi delle community del settore dati in ambiente Microsoft. Mi occupo dell'integrazione tra Strategia Aziendale e Controllo di Gestione con strumenti quali Microsoft Excel, Power Pivot, Power BI e linguaggio DAX.</p>
+                    <a href="https://www.linkedin.com/in/davidbianconi/" target="_blank" class="linkedin-btn">
+                        <i class="fab fa-linkedin"></i> Profilo LinkedIn
+                    </a>
+                </div>
+            </section>
+
+            <!-- Metodologia -->
+            <section id="metodologia" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-route"></i></div>
+                    <div class="section-title">
+                        <h2>Premessa Metodologica</h2>
+                        <p>Il metodo didattico: dall'output all'input</p>
+                    </div>
+                </div>
+
+                <div class="info-box theory">
+                    <div class="info-box-icon"><i class="fas fa-lightbulb"></i></div>
+                    <div>
+                        <strong>Approccio "a ritroso"</strong>
+                        <p>Questo percorso parte dal risultato finale (il costo della commessa) e risale progressivamente alle fonti dei dati. Si capisce subito "a cosa serve" ogni passaggio.</p>
+                    </div>
+                </div>
+
+                <div class="diagram">
+                    <div class="diagram-title">File Excel: Costo Orario.xlsx | Azienda: ALFA SRL | Anno: 2023</div>
+                </div>
+            </section>
+
+            <!-- CAPITOLO 1 -->
+            <section id="cap1" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="section-title">
+                        <h2><span class="chapter-number">1</span> Analisi Commessa</h2>
+                        <p>Il risultato finale del sistema di costing</p>
+                    </div>
+                    <span class="badge badge-primary">OUTPUT</span>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header active" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <span class="accordion-title">Le Configurazioni di Costo</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content open">
+                        <div class="accordion-body">
+                            <div class="diagram">
+                                <div class="flow-chart">
+                                    <div class="flow-box"><strong>COSTO PRIMO</strong><br>Materiali diretti + Manodopera diretta</div>
+                                    <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+                                    <div class="flow-box"><strong>COSTO INDUSTRIALE</strong><br>Costo Primo + Costi indiretti industriali</div>
+                                    <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+                                    <div class="flow-box highlight"><strong>COSTO PIENO</strong><br>Costo Industriale + Costi generali</div>
+                                </div>
+                            </div>
+
+                            <h4>Perché calcolare il costo di prodotto?</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Decisione</th><th>Domanda</th><th>Livello di costo</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Accettare ordine marginale</td><td>"Copro i costi variabili?"</td><td><span class="badge badge-info">Variabile</span></td></tr>
+                                        <tr><td>Prezzo minimo</td><td>"Sotto quale prezzo perdo?"</td><td><span class="badge badge-success">Industriale</span></td></tr>
+                                        <tr><td>Prezzo obiettivo</td><td>"Quale prezzo garantisce margine?"</td><td><span class="badge badge-primary">Pieno</span></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-file-excel"></i></div>
+                        <span class="accordion-title">Struttura del Foglio Analisi Commessa</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="code-block"><pre>
+COSTI VARIABILI DELLA COMMESSA
+├── Materiali Apporto (diretti)
+├── Lavorazioni Esterne (diretti)
+├── Trasporto, Attrezzatura Specifica
+└── Consumi Energetici Aggiuntivi
+    = TOTALE COSTI VARIABILI
+
+COSTI FISSI ALLOCATI (tempo × tasso orario)
+├── Foratura, Assemblaggio, Levigatura
+├── Macchinario 1, Macchinario 3
+└── Controllo Qualità
+    = TOTALE COSTI FISSI
+
+COSTI COMUNI ATTRIBUITI
+├── Quota Spedizione, Amministrazione
+└── Quota Oneri Finanziari
+
+COSTO PIENO = Variabili + Fissi + Comuni</pre>
+                            </div>
+
+                            <div class="info-box warning">
+                                <div class="info-box-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div>
+                                    <strong>Attenzione: "Fisso" nel contesto della commessa</strong>
+                                    <p>I "Costi Fissi della Commessa" sono fissi per l'azienda (ammortamenti), ma allocati alla commessa in base al tempo. Meglio chiamarli <strong>costi indiretti allocati</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAPITOLO 2 -->
+            <section id="cap2" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-keyboard"></i></div>
+                    <div class="section-title">
+                        <h2><span class="chapter-number">2</span> Input Analisi Commessa</h2>
+                        <p>L'interfaccia operativa per inserire i dati</p>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header active" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-cogs"></i></div>
+                        <span class="accordion-title">Il Ciclo di Lavorazione</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content open">
+                        <div class="accordion-body">
+                            <p>Il ciclo definisce <strong>quali centri</strong> sono coinvolti, <strong>per quanto tempo</strong>, e <strong>quali risorse</strong> vengono consumate.</p>
+
+                            <div class="formula-box">
+                                <div class="formula-label"><i class="fas fa-calculator"></i> Costo Lavorazione Centro (es. Foratura)</div>
+                                <div class="formula-content">=Costo_Operatore × (1 + Operatori_Aggiuntivi) + Tasso_Orario_Centro/60 × Minuti × Cicli</div>
+                            </div>
+
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-calculator"></i></div>
+                                <div>
+                                    <strong>Esempio: Foratura 2 cicli × 30 minuti</strong>
+                                    <p>€25 operatore + (€45/ora ÷ 60) × 30 min × 2 cicli = €25 + €45 = <strong>€70</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAPITOLO 3 - DATI CONTABILI APPROFONDITO -->
+            <section id="cap3" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-database"></i></div>
+                    <div class="section-title">
+                        <h2><span class="chapter-number">3</span> I Dati Contabili</h2>
+                        <p>Il ponte dalla Contabilità Generale alla Contabilità Analitica</p>
+                    </div>
+                    <span class="badge badge-info">DATI BASE</span>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header active" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <span class="accordion-title">CoGe vs CoAn: Due Sistemi Complementari</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content open">
+                        <div class="accordion-body">
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-info-circle"></i></div>
+                                <div>
+                                    <strong>Il problema fondamentale</strong>
+                                    <p>La Contabilità Generale (CoGe) classifica i costi <strong>per natura</strong> (cosa ho speso: stipendi, energia, materiali). Ma per gestire l'azienda serve sapere <strong>dove</strong> sono stati spesi quei costi. Questo è il compito della Contabilità Analitica (CoAn).</p>
+                                </div>
+                            </div>
+
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Caratteristica</th>
+                                            <th>Contabilità Generale (CoGe)</th>
+                                            <th>Contabilità Analitica (CoAn)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>Obbligatorietà</strong></td><td>Obbligatoria per legge</td><td>Facoltativa, gestionale</td></tr>
+                                        <tr><td><strong>Classificazione</strong></td><td>Per natura (cosa)</td><td>Per destinazione (dove)</td></tr>
+                                        <tr><td><strong>Destinatari</strong></td><td>Stakeholder esterni (fisco, banche)</td><td>Management interno</td></tr>
+                                        <tr><td><strong>Orientamento</strong></td><td>Consuntivo (storico)</td><td>Consuntivo e preventivo (budget)</td></tr>
+                                        <tr><td><strong>Oggetto di costo</strong></td><td>L'azienda nel suo complesso</td><td>CDC, prodotti, commesse, clienti</td></tr>
+                                        <tr><td><strong>Periodicità</strong></td><td>Annuale (bilancio)</td><td>Mensile, settimanale, per commessa</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h4>Il Flusso: dalla CoGe alla CoAn</h4>
+                            <div class="diagram">
+                                <div class="flow-chart">
+                                    <div class="flow-box"><strong>SITUAZIONI CONTABILI</strong><br><small>Costi per natura dalla CoGe</small></div>
+                                    <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+                                    <div class="flow-box"><strong>PIANO DEI CONTI</strong><br><small>Descrizioni e codifiche</small></div>
+                                    <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+                                    <div class="flow-box"><strong>ALLOCAZIONE COSTI AI CENTRI</strong><br><small>Mapping conto → CDC</small></div>
+                                    <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+                                    <div class="flow-box highlight"><strong>BUDGET CENTRI DI COSTO</strong><br><small>Costi per destinazione</small></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-file-invoice"></i></div>
+                        <span class="accordion-title">Foglio "Situazioni Contabili" - I dati grezzi dalla CoGe</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Questo foglio contiene l'<strong>export diretto</strong> dalla contabilità generale. Rappresenta i costi così come vengono registrati per il bilancio civilistico.</p>
+
+                            <h5>Struttura del foglio</h5>
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Colonna</th><th>Contenuto</th><th>Esempio</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>A</td><td>Esercizio</td><td>2023</td></tr>
+                                        <tr><td>B</td><td>Codice sottoconto</td><td>811001</td></tr>
+                                        <tr><td>C</td><td>Descrizione</td><td>MANUTENZIONI E RIPARAZIONI</td></tr>
+                                        <tr><td>D</td><td>Importo</td><td>€8.073,85</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h5>Categorie di costo tipiche</h5>
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Categoria</th><th>Range conti</th><th>Esempi</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><strong>Acquisti materie</strong></td><td>801xxx</td><td>Leghe rame, ottone, materiali consumo</td></tr>
+                                        <tr><td><strong>Servizi</strong></td><td>803xxx, 809xxx</td><td>Trasporti, lavorazioni esterne, noleggi</td></tr>
+                                        <tr><td><strong>Personale</strong></td><td>804xxx-807xxx</td><td>Salari, stipendi, contributi, TFR</td></tr>
+                                        <tr><td><strong>Utenze</strong></td><td>810xxx</td><td>Energia, metano, azoto, idrogeno</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-box warning">
+                                <div class="info-box-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div>
+                                    <strong>Attenzione: Nessuna formula!</strong>
+                                    <p>È un foglio di <strong>puro input</strong>, importato dalla contabilità. Non contiene elaborazioni, solo dati grezzi.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-link"></i></div>
+                        <span class="accordion-title">Foglio "Allocazione Costi ai Centri" - Il Mapping</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Questo foglio è il <strong>cuore del passaggio CoGe → CoAn</strong>. Definisce per ogni conto contabile quale Centro di Costo deve riceverlo.</p>
+
+                            <h5>Tipi di imputazione</h5>
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Tipo</th><th>Criterio</th><th>Esempio</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><strong>Diretta</strong></td><td>Misurazione oggettiva</td><td>Materiale X usato dal CDC Foratura</td></tr>
+                                        <tr><td><strong>Indiretta</strong></td><td>Base di ripartizione</td><td>Affitto ripartito per mq occupati</td></tr>
+                                        <tr><td><strong>Specifica</strong></td><td>Decisione manageriale</td><td>Costo attribuito "a vista" dal controller</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h5>Logica del foglio</h5>
+                            <div class="code-block"><pre>
+┌───┬───┬─────────────┬──────────────────┬─────────┐
+│ A │ B │      C      │        D         │    E    │
+├───┼───┼─────────────┼──────────────────┼─────────┤
+│ 1 │ 1 │ CDC OFFICINA│                  │ 811001  │  ← Allocato a Officina
+│ 1 │ 1 │ CDC FORATURA│                  │ 801504  │  ← Allocato a Foratura
+│ 1 │ 0 │     na      │imputaz.specifica │ 804001  │  ← Gestito manualmente
+│ 0 │ 0 │     na      │                  │ 809999  │  ← NON GESTITO (errore!)
+└───┴───┴─────────────┴──────────────────┴─────────┘
+  ↑   ↑       ↑              ↑
+  │   │       │              └── Note per casi particolari
+  │   │       └── CDC di destinazione
+  │   └── Flag: 1=allocato automaticamente, 0=no
+  └── Flag: 1=gestito (allocato o con nota), 0=da gestire</pre>
+                            </div>
+
+                            <h5>Formule chiave</h5>
+                            <div class="formula-box">
+                                <div class="formula-label">A5 - Flag "Gestito"</div>
+                                <div class="formula-content">=SE(O(B5=1; D5&lt;&gt;""); 1; 0)</div>
+                            </div>
+                            <p><em>Logica: Il conto è gestito se è allocato automaticamente (B5=1) OPPURE se ha una nota speciale (D5 non vuoto).</em></p>
+
+                            <div class="formula-box">
+                                <div class="formula-label">B5 - Flag "Allocato"</div>
+                                <div class="formula-content">=SE(VAL.ERRORE(CERCA.VERT(E5; conti_allocati; 1; FALSO)); 0; 1)</div>
+                            </div>
+                            <p><em>Logica: Cerca il conto nella tabella delle allocazioni. Se lo trova, restituisce 1.</em></p>
+
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-check-circle"></i></div>
+                                <div>
+                                    <strong>Valore aggiunto di questo foglio</strong>
+                                    <p>Evidenzia automaticamente i conti <strong>NON ancora gestiti</strong> (A=0). Il controller può così verificare di non aver dimenticato nessun costo.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAPITOLO 4 - CESPITI E AMMORTAMENTI APPROFONDITO -->
+            <section id="cap4" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-industry"></i></div>
+                    <div class="section-title">
+                        <h2><span class="chapter-number">4</span> Cespiti e Ammortamenti</h2>
+                        <p>Valore Storico vs Valore di Rimpiazzo</p>
+                    </div>
+                    <span class="badge badge-info">DATI BASE</span>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header active" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <span class="accordion-title">Il Problema: Due Logiche di Valorizzazione</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content open">
+                        <div class="accordion-body">
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-question-circle"></i></div>
+                                <div>
+                                    <strong>Perché esistono due valori di ammortamento?</strong>
+                                    <p>Il bilancio richiede l'ammortamento basato sul <strong>costo storico</strong> (quanto ho pagato). Ma per le decisioni gestionali serve l'ammortamento basato sul <strong>valore di sostituzione</strong> (quanto costerebbe oggi rimpiazzare il bene).</p>
+                                </div>
+                            </div>
+
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Aspetto</th>
+                                            <th>Ammortamento Fiscale/Contabile</th>
+                                            <th>Ammortamento Figurativo/Gestionale</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td><strong>Base di calcolo</strong></td><td>Costo storico di acquisto</td><td>Valore di sostituzione attuale</td></tr>
+                                        <tr><td><strong>Aliquote</strong></td><td>Aliquote fiscali ministeriali</td><td>Vita economica effettiva stimata</td></tr>
+                                        <tr><td><strong>Scopo</strong></td><td>Bilancio civilistico, dichiarazione redditi</td><td>Pricing, analisi margini, decisioni</td></tr>
+                                        <tr><td><strong>Aggiornamento</strong></td><td>Mai (salvo rivalutazioni legge)</td><td>Periodico, ai prezzi correnti</td></tr>
+                                        <tr><td><strong>Nel file</strong></td><td>Colonna "IMPORTO PROGRAMMA ECONOMICO"</td><td>Colonna "IMPORTO ANALISI COSTI"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h4>Esempio Pratico: Perché il valore di rimpiazzo?</h4>
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-calculator"></i></div>
+                                <div>
+                                    <strong>Macchinario acquistato nel 2018</strong>
+                                    <ul style="margin-top: 10px;">
+                                        <li>Costo storico: <strong>€100.000</strong></li>
+                                        <li>Vita fiscale: 10 anni → Ammortamento fiscale: <strong>€10.000/anno</strong></li>
+                                    </ul>
+                                    <p style="margin-top: 15px;"><strong>Ma oggi (2023):</strong></p>
+                                    <ul>
+                                        <li>Lo stesso macchinario nuovo costa: <strong>€150.000</strong></li>
+                                        <li>Vita economica residua stimata: 5 anni</li>
+                                        <li>Ammortamento figurativo: <strong>€150.000 ÷ 5 = €30.000/anno</strong></li>
+                                    </ul>
+                                    <p style="margin-top: 15px; padding: 10px; background: rgba(184,41,61,0.1); border-radius: 6px;">
+                                        <strong>Per il pricing uso €30.000</strong>: rappresenta il vero costo economico di "consumare" il macchinario. Se uso €10.000 sottostimerò i costi e non accumulerò risorse sufficienti per sostituirlo!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-table"></i></div>
+                        <span class="accordion-title">Foglio "Cespiti" - L'Anagrafica Patrimoniale</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <h5>Struttura della Tabella CESPITI</h5>
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Colonna</th><th>Campo</th><th>Descrizione</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>A</td><td>Codice univoco</td><td>Chiave primaria per collegamenti</td></tr>
+                                        <tr><td>C</td><td>Valore ammortizzabile</td><td>Costo storico di acquisto</td></tr>
+                                        <tr><td>D</td><td>Fondo ammortamento</td><td>Ammortamenti cumulati fino ad oggi</td></tr>
+                                        <tr><td>E</td><td>Descrizione</td><td>Nome del cespite</td></tr>
+                                        <tr><td>F</td><td><strong>Valore di sostituzione</strong></td><td>Quanto costerebbe oggi acquistarlo nuovo</td></tr>
+                                        <tr><td>G</td><td>Valore netto contabile</td><td>= C - D (residuo fiscale)</td></tr>
+                                        <tr><td>H</td><td><strong>Periodi residui vita economica</strong></td><td>Anni di utilizzo ancora previsti</td></tr>
+                                        <tr><td>I</td><td><strong>Quota ammortamento figurativa</strong></td><td>= F / H</td></tr>
+                                        <tr><td>J</td><td>Titolo</td><td>Proprietà / Affitto ramo / Leasing</td></tr>
+                                        <tr><td>K</td><td>Centro</td><td>CDC di appartenenza</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="formula-box">
+                                <div class="formula-label">I4 - Ammortamento Figurativo</div>
+                                <div class="formula-content">=SE(H4=0; 0; F4/H4)</div>
+                            </div>
+                            <p><em>Se vita residua = 0, l'ammortamento è 0 (bene ancora in uso ma "esaurito" economicamente).</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-layer-group"></i></div>
+                        <span class="accordion-title">Foglio "Composizione Ammortamenti CDC" - Aggregazione</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <p>Questo foglio <strong>aggrega</strong> gli ammortamenti dei singoli cespiti per Centro di Costo.</p>
+
+                            <div class="code-block"><pre>
+CESPITI (dettaglio)                  COMPOSIZIONE AMM. CDC (aggregato)
+┌────────────────────┐               ┌─────────────────────────────┐
+│ Forno - FORATURA   │               │ CDC FORATURA                │
+│ Pressa - FORATURA  │  ──────────►  │ Amm. Figurativo: SUMIFS     │
+│ Trapano - FORATURA │               │ Amm. Effettivo: SUMIFS      │
+└────────────────────┘               └─────────────────────────────┘</pre>
+                            </div>
+
+                            <div class="formula-box">
+                                <div class="formula-label">B7 - Ammortamento figurativo totale Officina</div>
+                                <div class="formula-content">=SOMMA.PIÙ.SE(CESPITI[QUOTA AMM.TO FIGURATIVA]; CESPITI[CENTRO]; "OFFICINA")</div>
+                            </div>
+
+                            <div class="formula-box">
+                                <div class="formula-label">B8 - Ammortamento effettivo anno specifico</div>
+                                <div class="formula-content">=SOMMA.PIÙ.SE(PIANO_AMMORTAMENTI[AMMORTAMENTO ANNUO]; PIANO_AMMORTAMENTI[ANNO]; punto_osservazione_anno; PIANO_AMMORTAMENTI[CENTRO]; "OFFICINA")</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAPITOLO 5 -->
+            <section id="cap5" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="section-title">
+                        <h2><span class="chapter-number">5</span> Consumi Energetici</h2>
+                        <p>Costi di base vs costi aggiuntivi per lavorazione</p>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header active" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-plug"></i></div>
+                        <span class="accordion-title">La Distinzione Fondamentale</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content open">
+                        <div class="accordion-body">
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Tipo Consumo</th><th>Comportamento</th><th>Imputazione</th><th>Dove finisce</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><strong>Di base</strong></td><td>Fisso, sempre presente</td><td>Al centro di costo</td><td>Nel tasso orario</td></tr>
+                                        <tr><td><strong>Aggiuntivo</strong></td><td>Variabile, solo durante lavorazione</td><td>Alla singola commessa</td><td>Nei costi variabili</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-calculator"></i></div>
+                                <div>
+                                    <strong>Esempio: Macchinario 1</strong>
+                                    <ul style="margin-top: 10px;">
+                                        <li><strong>Consumo di base:</strong> 16 kWh/ora × 24 ore × 345 giorni = <strong>132.480 kWh/anno</strong><br><em>(Il macchinario consuma anche quando non lavora commesse specifiche)</em></li>
+                                        <li><strong>Consumo aggiuntivo:</strong> 22 kWh per ogni ora di lavorazione effettiva</li>
+                                    </ul>
+                                    <p style="margin-top: 15px;">Se una commessa usa 2 ore di Macchinario 1:</p>
+                                    <ul>
+                                        <li>Consuma 2 × 22 = <strong>44 kWh aggiuntivi</strong> → addebitati alla commessa</li>
+                                        <li>NON assorbe direttamente il consumo di base → già nel tasso orario</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAPITOLO 6 - BUDGET CDC APPROFONDITO -->
+            <section id="cap6" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-sitemap"></i></div>
+                    <div class="section-title">
+                        <h2><span class="chapter-number">6</span> Budget Centri di Costo</h2>
+                        <p>Come si addensano i costi nei centri</p>
+                    </div>
+                    <span class="badge badge-success">CENTRI DI COSTO</span>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header active" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-sitemap"></i></div>
+                        <span class="accordion-title">Tipologie di Centri di Costo</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content open">
+                        <div class="accordion-body">
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Tipo</th><th>Caratteristica</th><th>Esempi nel file</th><th>Destino costi</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><strong>Produttivi</strong></td><td>Lavorano direttamente sul prodotto</td><td>Foratura, Assemblaggio, Macchinari</td><td>Tasso orario → Commessa</td></tr>
+                                        <tr><td><strong>Ausiliari</strong></td><td>Supportano i produttivi</td><td>Officina, Magazzino, Logistica</td><td>Ribaltati ai produttivi</td></tr>
+                                        <tr><td><strong>Funzionali</strong></td><td>Servizi generali</td><td>Spedizione, Amministrazione</td><td>Quote alla commessa</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-layer-group"></i></div>
+                        <span class="accordion-title">Struttura del Budget per ogni CDC</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="code-block"><pre>
+CDC FORATURA
+├── IMPORTO PROGRAMMA ECONOMICO: €XX.XXX  (con ammortamenti effettivi)
+├── IMPORTO ANALISI COSTI: €YY.YYY        (con ammortamenti figurativi)
+│
+└── DETTAGLIO VOCI:
+    ├── [ANALISI COSTI] Ammortamento figurativo    ← da Composizione Amm. CDC
+    ├── [PROG. ECON.]   Ammortamento effettivo     ← da Composizione Amm. CDC
+    ├── [GENERALE]      Energia base               ← da Parametri Analisi
+    ├── [GENERALE]      Conto 801504 Materiali     ← da Allocazione Costi
+    ├── [GENERALE]      Conto 811001 Manutenzioni  ← da Allocazione Costi
+    └── ...</pre>
+                            </div>
+
+                            <h4>La Doppia Valorizzazione</h4>
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-balance-scale"></i></div>
+                                <div>
+                                    <strong>Due totali, due scopi</strong>
+                                    <ul style="margin-top: 10px;">
+                                        <li><strong>IMPORTO PROGRAMMA ECONOMICO</strong>: usa ammortamenti effettivi. Serve per il budget di bilancio e il controllo economico-finanziario.</li>
+                                        <li><strong>IMPORTO ANALISI COSTI</strong>: usa ammortamenti figurativi. Serve per il pricing e le decisioni gestionali.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="formula-box">
+                                <div class="formula-label">B6 - Totale CDC per Analisi Costi</div>
+                                <div class="formula-content">=SOMMA.SE(A9:A25;"GENERALE";D9:D25) + SOMMA.SE(A9:A25;"ANALISI COSTI";D9:D25)</div>
+                            </div>
+                            <p><em>Somma le voci "GENERALE" (costi contabili) + le voci "ANALISI COSTI" (ammortamenti figurativi), escludendo quelle "PROGRAMMA ECONOMICO".</em></p>
+
+                            <h4>Da dove arrivano i valori?</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Voce</th><th>Fonte</th><th>Formula esempio</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Ammortamento figurativo</td><td>Composizione Amm. CDC</td><td>=SOMMA.PIÙ.SE(CESPITI[QUOTA AMM.]; CESPITI[CENTRO]; "FORATURA")</td></tr>
+                                        <tr><td>Energia di base</td><td>Parametri Analisi</td><td>=SOMMA(EnergiaBaseForatura)</td></tr>
+                                        <tr><td>Costi contabili</td><td>Allocazione Costi</td><td>=CERCA.VERT(codice_conto; tabella_budget; 6; FALSO)</td></tr>
+                                        <tr><td>Canone leasing</td><td>Locazioni Finanziarie</td><td>='Locazioni Finanziarie'!B6</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAPITOLO 7 - RIBALTAMENTI DETTAGLIATO -->
+            <section id="cap7" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-exchange-alt"></i></div>
+                    <div class="section-title">
+                        <h2><span class="chapter-number">7</span> I Ribaltamenti</h2>
+                        <p>Allocazione secondaria dei costi dai centri ausiliari</p>
+                    </div>
+                    <span class="badge badge-success">CENTRI DI COSTO</span>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header active" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <span class="accordion-title">Perché Ribaltare? Il Concetto Fondamentale</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content open">
+                        <div class="accordion-body">
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-lightbulb"></i></div>
+                                <div>
+                                    <strong>Il problema</strong>
+                                    <p>I centri ausiliari (Officina, Magazzino, Logistica) <strong>non lavorano direttamente sui prodotti</strong>. Ma i loro costi devono comunque finire sui prodotti per avere un costo pieno corretto.</p>
+                                    <p style="margin-top: 10px;"><strong>La soluzione</strong>: trasferire (ribaltare) i costi degli ausiliari ai centri produttivi, che poi li "passano" ai prodotti attraverso il tasso orario.</p>
+                                </div>
+                            </div>
+
+                            <h4>Metodi di Ribaltamento</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Metodo</th><th>Come funziona</th><th>Pro</th><th>Contro</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><strong>Diretto</strong></td><td>Ausiliari → Produttivi direttamente</td><td>Semplice</td><td>Ignora servizi tra ausiliari</td></tr>
+                                        <tr><td><strong>A cascata (step-down)</strong></td><td>Sequenza gerarchica prestabilita</td><td>Considera interdipendenze parziali</td><td>Ordine arbitrario influenza risultato</td></tr>
+                                        <tr><td><strong>Reciproco</strong></td><td>Sistema di equazioni simultanee</td><td>Matematicamente preciso</td><td>Complesso da implementare</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p><strong>Nel file:</strong> Metodo misto (principalmente diretto con passaggi a cascata per Officina e Magazzino che alimentano prima Logistica).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-table"></i></div>
+                        <span class="accordion-title">La Matrice di Ribaltamento - Struttura Completa</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="code-block"><pre>
+                              CENTRI DI DESTINAZIONE
+                    ┌──────────────────────────────────────────────────────┐
+                    │ OFF   MAG   LOG   FOR   ASS   LEV   M1    M3   CTRL  │
+┌───────────────────┼──────────────────────────────────────────────────────┤
+│ OFFICINA (€80k)   │  -     -    20%   10%   15%   10%   25%   15%   5%   │
+│ MAGAZZINO (€40k)  │  -     -    30%    5%    5%    5%   25%   25%   5%   │
+│ LOGISTICA (€60k)  │  -     -     -   9.3% 16.6% 10.4%  37%  18.7% 7.5%  │
+│ FORATURA          │  -     -     -     -     -     -     -     -    -    │
+│ ASSEMBLAGGIO      │  -     -     -     -     -     -     -     -    -    │
+│ ...               │                                                       │
+├───────────────────┼──────────────────────────────────────────────────────┤
+│ Budget iniziale   │ 80k   40k   60k   50k   45k   35k   90k   70k  30k   │
+│ + Ribaltamenti    │  -     -   +40k  +Xk   +Xk   +Xk   +Xk   +Xk  +Xk   │
+│ - Ceduto          │ 80k   40k  100k    -     -     -     -     -    -    │
+│ = SALDO           │  0     0     0    XXk   XXk   XXk   XXk   XXk  XXk   │
+└───────────────────┴──────────────────────────────────────────────────────┘</pre>
+                            </div>
+
+                            <div class="info-box warning">
+                                <div class="info-box-icon"><i class="fas fa-check-circle"></i></div>
+                                <div>
+                                    <strong>Regola di verifica</strong>
+                                    <p>I centri <strong>ausiliari</strong> devono avere saldo finale = 0 (hanno ceduto tutto). I centri <strong>produttivi</strong> hanno saldo positivo (hanno ricevuto ribaltamenti).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-calculator"></i></div>
+                        <span class="accordion-title">Le Formule dei Ribaltamenti - Dettaglio Completo</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <h5>1. Budget iniziale (da Budget CDC)</h5>
+                            <div class="formula-box">
+                                <div class="formula-label">C8 - Budget iniziale Officina</div>
+                                <div class="formula-content">='Budget Centri di Costo'!B6</div>
+                            </div>
+
+                            <h5>2. Ribaltamento con driver (percentuale fissa)</h5>
+                            <div class="formula-box">
+                                <div class="formula-label">L9 - Officina → Foratura (10%)</div>
+                                <div class="formula-content">=ARROTONDA($K31 * 0,10; 2)</div>
+                            </div>
+                            <p><em>Dove K31 è l'importo totale di Officina da ribaltare.</em></p>
+
+                            <h5>3. Ribaltamento con driver calcolato (base di allocazione)</h5>
+                            <div class="formula-box">
+                                <div class="formula-label">L11 - Logistica → Foratura</div>
+                                <div class="formula-content">=ARROTONDA(86/920 * $K31; 2)</div>
+                            </div>
+                            <p><em>Driver: 86 unità su 920 totali = 9.3%. Le unità possono essere ore di servizio, mq, n. movimenti, ecc.</em></p>
+
+                            <h5>4. Importo finale CDC</h5>
+                            <div class="formula-box">
+                                <div class="formula-label">L31 - Totale Foratura dopo ribaltamenti</div>
+                                <div class="formula-content">=$C14 + SOMMA(L7:L30)</div>
+                            </div>
+                            <p><em>= Budget iniziale + Somma di tutti i ribaltamenti ricevuti da tutti i centri.</em></p>
+
+                            <h5>5. Verifica saldo (deve essere 0 per ausiliari)</h5>
+                            <div class="formula-box">
+                                <div class="formula-label">I35 - Saldo Logistica</div>
+                                <div class="formula-content">=I31 - I33</div>
+                            </div>
+                            <p><em>= Importo finale - Totale ceduto. Se ≠ 0, c'è un errore!</em></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-project-diagram"></i></div>
+                        <span class="accordion-title">Flusso Visivo dei Ribaltamenti</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="diagram">
+                                <div class="diagram-title">Flusso dei Ribaltamenti nel File</div>
+                                <div class="flow-chart">
+                                    <div class="flow-row">
+                                        <div class="flow-box">OFFICINA<br><strong>€80.000</strong></div>
+                                        <div class="flow-box">MAGAZZINO<br><strong>€40.000</strong></div>
+                                    </div>
+                                    <div style="display: flex; justify-content: center; gap: 50px; margin: 15px 0;">
+                                        <span style="color: var(--primary-color);">↓ 20%</span>
+                                        <span style="color: var(--primary-color);">↓ 30%</span>
+                                    </div>
+                                    <div class="flow-box" style="min-width: 300px;">LOGISTICA<br><strong>€60.000 + €16.000 + €12.000 = €88.000</strong></div>
+                                    <div class="flow-arrow"><i class="fas fa-arrow-down"></i></div>
+                                    <div class="flow-row">
+                                        <div class="flow-box highlight">FORATURA<br>+€8.200</div>
+                                        <div class="flow-box highlight">ASSEMBL.<br>+€14.600</div>
+                                        <div class="flow-box highlight">LEVIGAT.<br>+€9.150</div>
+                                    </div>
+                                    <div class="flow-row" style="margin-top: 15px;">
+                                        <div class="flow-box highlight">MACC. 1<br>+€32.500</div>
+                                        <div class="flow-box highlight">MACC. 3<br>+€16.450</div>
+                                        <div class="flow-box highlight">CONTROLLO<br>+€6.600</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-info-circle"></i></div>
+                                <div>
+                                    <strong>Risultato finale</strong>
+                                    <p>Ogni centro produttivo ha ora un "budget caricato" che include:</p>
+                                    <ul style="margin-top: 10px;">
+                                        <li>I suoi costi diretti (dal Budget CDC)</li>
+                                        <li>La quota dei costi ausiliari che "merita" in base all'utilizzo</li>
+                                    </ul>
+                                    <p style="margin-top: 10px;">Questo totale sarà diviso per le ore effettive per ottenere il <strong>tasso orario</strong>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CAPITOLO 8 -->
+            <section id="cap8" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-calculator"></i></div>
+                    <div class="section-title">
+                        <h2><span class="chapter-number">8</span> Parametri Analisi</h2>
+                        <p>Il calcolo del tasso orario</p>
+                    </div>
+                    <span class="badge badge-primary">TASSI</span>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header active" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-divide"></i></div>
+                        <span class="accordion-title">La Formula del Tasso Orario</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content open">
+                        <div class="accordion-body">
+                            <div class="formula-box" style="text-align: center; padding: 25px;">
+                                <div class="formula-label" style="font-size: 1.1rem;">TASSO ORARIO</div>
+                                <div class="formula-content" style="font-size: 1.3rem; margin-top: 10px;">
+                                    = Costo Totale CDC (dopo ribaltamenti) ÷ Ore Effettive Annue
+                                </div>
+                            </div>
+
+                            <h4>Le Ore Effettive</h4>
+                            <div class="code-block"><pre>
+Ore Teoriche = Giorni lavorativi × Ore/giorno × N. turni × N. unità
+             = 220 × 8 × 1.5 × 1 = 2.640 ore
+
+Ore Effettive = Ore Teoriche × Coefficiente efficienza
+              = 2.640 × 80% = 2.112 ore</pre>
+                            </div>
+
+                            <h4>Perché efficienza < 100%?</h4>
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Causa</th><th>Descrizione</th><th>% persa</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Setup/attrezzaggio</td><td>Cambio lavorazione</td><td>5-10%</td></tr>
+                                        <tr><td>Manutenzione</td><td>Ordinaria e guasti</td><td>5-8%</td></tr>
+                                        <tr><td>Pause</td><td>Fisiologiche, contrattuali</td><td>3-5%</td></tr>
+                                        <tr><td>Inefficienze</td><td>Attese, problemi qualità</td><td>2-5%</td></tr>
+                                        <tr><td colspan="2"><strong>Totale perdita tipica</strong></td><td><strong>15-28%</strong></td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon"><i class="fas fa-calculator"></i></div>
+                        <span class="accordion-title">Esempio Completo: Centro Foratura</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-industry"></i></div>
+                                <div style="width: 100%;">
+                                    <pre style="background: transparent;">
+═══════════════════════════════════════════════════════════════
+CENTRO: FORATURA
+═══════════════════════════════════════════════════════════════
+
+1. COSTI DEL CENTRO (annui)
+   ├── Ammortamenti figurativi:        €12.000
+   ├── Energia di base:                 €8.500
+   ├── Materiali consumo:               €4.440
+   ├── Altri costi diretti:             €3.200
+   ├── Ribaltamenti ricevuti:          €15.860
+   └── TOTALE:                         €44.000
+
+2. CAPACITÀ PRODUTTIVA
+   ├── Giorni lavorativi:                  220
+   ├── Ore/giorno:                           8
+   ├── Turni:                              1.5
+   ├── Unità:                                1
+   ├── Ore teoriche:                     2.640
+   ├── Efficienza:                         80%
+   └── ORE EFFETTIVE:                    2.112
+
+3. TASSO ORARIO = €44.000 ÷ 2.112 = €20,83/ora
+
+4. COSTO COMMESSA (60 min Foratura):
+   = 60/60 × €20,83 = €20,83
+═══════════════════════════════════════════════════════════════</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- GLOSSARIO -->
+            <section id="glossario" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-book"></i></div>
+                    <div class="section-title">
+                        <h2>Glossario</h2>
+                        <p>Termini chiave del controllo di gestione</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead><tr><th>Termine</th><th>Definizione</th></tr></thead>
+                        <tbody>
+                            <tr><td><strong>Centro di Costo (CDC)</strong></td><td>Unità organizzativa a cui imputare i costi per finalità di controllo</td></tr>
+                            <tr><td><strong>Ribaltamento</strong></td><td>Trasferimento di costi da un centro ausiliario a quelli che ne beneficiano</td></tr>
+                            <tr><td><strong>Tasso orario</strong></td><td>Costo di un'ora di attività di un centro di costo</td></tr>
+                            <tr><td><strong>Full Costing</strong></td><td>Metodo che attribuisce tutti i costi (fissi e variabili) al prodotto</td></tr>
+                            <tr><td><strong>Direct Costing</strong></td><td>Metodo che attribuisce solo i costi variabili al prodotto</td></tr>
+                            <tr><td><strong>Ammortamento figurativo</strong></td><td>Quota calcolata sul valore di sostituzione per scopi gestionali</td></tr>
+                            <tr><td><strong>Driver di allocazione</strong></td><td>Parametro usato per ripartire i costi indiretti (ore, mq, n. unità)</td></tr>
+                            <tr><td><strong>Costo primo</strong></td><td>Materiali diretti + manodopera diretta</td></tr>
+                            <tr><td><strong>Costo industriale</strong></td><td>Costo primo + costi indiretti industriali</td></tr>
+                            <tr><td><strong>Costo pieno</strong></td><td>Costo industriale + costi generali e amministrativi</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- DOMANDE VERIFICA -->
+            <section id="verifica" class="section">
+                <div class="section-header">
+                    <div class="section-icon"><i class="fas fa-question-circle"></i></div>
+                    <div class="section-title">
+                        <h2>Domande di Verifica</h2>
+                        <p>Test di comprensione con risposte espandibili</p>
+                    </div>
+                </div>
+
+                <h4><i class="fas fa-graduation-cap" style="color: var(--primary-color);"></i> Comprensione dei concetti</h4>
+
+                <!-- Domanda 1 -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon">1</div>
+                        <span class="accordion-title">Perché esistono due valori di ammortamento nel sistema (effettivo e figurativo)?</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-lightbulb"></i></div>
+                                <div>
+                                    <strong>Due scopi diversi richiedono due valori diversi</strong>
+                                    <p>I due valori di ammortamento rispondono a esigenze completamente differenti:</p>
+                                </div>
+                            </div>
+
+                            <h5>Ammortamento Effettivo (Fiscale/Contabile)</h5>
+                            <ul>
+                                <li><strong>Base di calcolo:</strong> Costo storico di acquisto del cespite</li>
+                                <li><strong>Aliquote:</strong> Stabilite dalla normativa fiscale (D.M. 31/12/1988)</li>
+                                <li><strong>Scopo:</strong> Redigere il bilancio civilistico e calcolare le imposte</li>
+                                <li><strong>Caratteristica:</strong> È un valore "bloccato" nel tempo, non si aggiorna</li>
+                            </ul>
+
+                            <h5>Ammortamento Figurativo (Gestionale)</h5>
+                            <ul>
+                                <li><strong>Base di calcolo:</strong> Valore di sostituzione (quanto costerebbe oggi rimpiazzare il bene)</li>
+                                <li><strong>Aliquote:</strong> Basate sulla vita economica effettiva stimata dal management</li>
+                                <li><strong>Scopo:</strong> Pricing corretto, analisi margini, decisioni make-or-buy</li>
+                                <li><strong>Caratteristica:</strong> Si aggiorna periodicamente per riflettere i prezzi correnti</li>
+                            </ul>
+
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-calculator"></i></div>
+                                <div>
+                                    <strong>Esempio pratico</strong>
+                                    <p>Un macchinario acquistato nel 2018 a €100.000 con vita fiscale 10 anni genera un ammortamento effettivo di €10.000/anno. Ma oggi lo stesso macchinario nuovo costa €150.000 e ha una vita residua stimata di 5 anni: l'ammortamento figurativo è €30.000/anno.</p>
+                                    <p style="margin-top: 10px;"><strong>Se usassi €10.000 per il pricing:</strong> sottostimerei i costi e non accumulerei risorse sufficienti per sostituire il macchinario quando sarà obsoleto. Il prezzo di vendita non coprirebbe il vero "consumo" economico del bene.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domanda 2 -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon">2</div>
+                        <span class="accordion-title">Perché i centri ausiliari hanno saldo zero dopo i ribaltamenti?</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-balance-scale"></i></div>
+                                <div>
+                                    <strong>Principio fondamentale del Full Costing</strong>
+                                    <p>Nel metodo del costo pieno (Full Costing), <strong>tutti i costi devono confluire sui prodotti</strong>. I centri ausiliari non producono direttamente, quindi i loro costi devono essere trasferiti interamente ai centri che li utilizzano.</p>
+                                </div>
+                            </div>
+
+                            <h5>La logica del ribaltamento</h5>
+                            <ol>
+                                <li><strong>I centri ausiliari</strong> (Officina, Magazzino, Logistica) forniscono servizi ai centri produttivi</li>
+                                <li><strong>I loro costi</strong> vengono distribuiti ai centri beneficiari in base a driver di allocazione (ore di servizio, mq, n. movimenti)</li>
+                                <li><strong>Il 100% dei costi</strong> deve essere trasferito: se rimane un saldo ≠ 0, significa che una parte dei costi non arriverà mai ai prodotti</li>
+                            </ol>
+
+                            <div class="formula-box">
+                                <div class="formula-label">Verifica matematica</div>
+                                <div class="formula-content">Saldo CDC Ausiliario = Budget Iniziale + Ribaltamenti Ricevuti - Ribaltamenti Ceduti = 0</div>
+                            </div>
+
+                            <div class="info-box warning">
+                                <div class="info-box-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div>
+                                    <strong>Attenzione!</strong>
+                                    <p>Se un centro ausiliario ha saldo ≠ 0 dopo i ribaltamenti, c'è un errore nel sistema:</p>
+                                    <ul style="margin-top: 10px;">
+                                        <li><strong>Saldo positivo:</strong> ci sono costi "orfani" che non arriveranno ai prodotti → sottostima del costo pieno</li>
+                                        <li><strong>Saldo negativo:</strong> si stanno ribaltando più costi di quelli esistenti → errore di calcolo</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p>Questa è una <strong>regola di controllo fondamentale</strong>: verificare sempre che la somma dei saldi dei centri ausiliari sia zero garantisce la coerenza del sistema.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domanda 3 -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon">3</div>
+                        <span class="accordion-title">Come si calcola il tasso orario di un centro di costo?</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="formula-box" style="text-align: center; padding: 25px;">
+                                <div class="formula-label" style="font-size: 1.1rem;">FORMULA DEL TASSO ORARIO</div>
+                                <div class="formula-content" style="font-size: 1.3rem; margin-top: 10px;">
+                                    Tasso Orario = Costo Totale CDC (dopo ribaltamenti) ÷ Ore Effettive Annue
+                                </div>
+                            </div>
+
+                            <h5>Passo 1: Determinare il Costo Totale del CDC</h5>
+                            <p>Il costo totale include:</p>
+                            <ul>
+                                <li>Costi diretti del centro (ammortamenti, energia, materiali, personale dedicato)</li>
+                                <li>Costi ricevuti dai ribaltamenti dei centri ausiliari</li>
+                            </ul>
+
+                            <h5>Passo 2: Calcolare le Ore Effettive</h5>
+                            <div class="code-block"><pre>
+Ore Teoriche = Giorni lavorativi × Ore/giorno × N. turni × N. unità
+             = 220 × 8 × 1,5 × 1 = 2.640 ore
+
+Ore Effettive = Ore Teoriche × Coefficiente di efficienza
+              = 2.640 × 80% = 2.112 ore</pre>
+                            </div>
+
+                            <h5>Passo 3: Applicare la formula</h5>
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-calculator"></i></div>
+                                <div>
+                                    <strong>Esempio: Centro Foratura</strong>
+                                    <ul style="margin-top: 10px;">
+                                        <li>Costo totale CDC (dopo ribaltamenti): <strong>€44.000</strong></li>
+                                        <li>Ore effettive annue: <strong>2.112 ore</strong></li>
+                                        <li>Tasso orario = €44.000 ÷ 2.112 = <strong>€20,83/ora</strong></li>
+                                    </ul>
+                                    <p style="margin-top: 15px;">Ogni ora di lavorazione nel centro Foratura "costa" €20,83, che verranno addebitati alle commesse in base al tempo di utilizzo.</p>
+                                </div>
+                            </div>
+
+                            <div class="info-box warning">
+                                <div class="info-box-icon"><i class="fas fa-info-circle"></i></div>
+                                <div>
+                                    <strong>Perché ore "effettive" e non "teoriche"?</strong>
+                                    <p>Le ore teoriche non tengono conto di setup, manutenzione, pause, inefficienze. Se usassimo le ore teoriche, il tasso orario sarebbe più basso ma non realistico: non riusciremmo mai a recuperare tutti i costi perché non lavoriamo mai al 100% della capacità.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domanda 4 -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon">4</div>
+                        <span class="accordion-title">Qual è la differenza tra costo variabile e costo fisso nel contesto della commessa?</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-exclamation-circle"></i></div>
+                                <div>
+                                    <strong>Attenzione alla terminologia!</strong>
+                                    <p>Nel file Excel la dicitura "Costi Fissi della Commessa" può creare confusione. In realtà, sarebbe più corretto chiamarli <strong>"Costi Indiretti Allocati"</strong>.</p>
+                                </div>
+                            </div>
+
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Caratteristica</th>
+                                            <th>Costi Variabili della Commessa</th>
+                                            <th>"Costi Fissi" della Commessa</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Natura</strong></td>
+                                            <td>Costi diretti, specifici della commessa</td>
+                                            <td>Costi indiretti del centro, allocati alla commessa</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Comportamento</strong></td>
+                                            <td>Variano proporzionalmente alla quantità prodotta</td>
+                                            <td>Fissi per l'azienda, ma allocati in base al tempo</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Esempi</strong></td>
+                                            <td>Materiali diretti, lavorazioni esterne, trasporto specifico</td>
+                                            <td>Ammortamenti, energia di base, costi di struttura del CDC</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Come si calcolano</strong></td>
+                                            <td>Misurazione diretta (quantità × prezzo)</td>
+                                            <td>Tempo × Tasso orario del centro</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Se non produco</strong></td>
+                                            <td>Non li sostengo</td>
+                                            <td>L'azienda li sostiene comunque</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-lightbulb"></i></div>
+                                <div>
+                                    <strong>Esempio pratico</strong>
+                                    <p>Per una commessa che richiede 2 ore di Foratura:</p>
+                                    <ul style="margin-top: 10px;">
+                                        <li><strong>Costo variabile:</strong> 5 kg di materiale × €10/kg = €50 (se non faccio la commessa, non compro il materiale)</li>
+                                        <li><strong>Costo "fisso" allocato:</strong> 2 ore × €20,83/ora = €41,66 (l'ammortamento del macchinario c'è comunque, ma questa commessa ne "assorbe" una quota)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p><strong>Implicazione decisionale:</strong> Per accettare un ordine marginale basta coprire i costi variabili. Per la redditività di lungo periodo, bisogna coprire anche i costi fissi allocati.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domanda 5 -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon">5</div>
+                        <span class="accordion-title">Perché l'efficienza produttiva è sempre inferiore al 100%?</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-clock"></i></div>
+                                <div>
+                                    <strong>La realtà della produzione</strong>
+                                    <p>In un mondo ideale, un centro di costo lavorerebbe 8 ore al giorno, 220 giorni l'anno, senza mai fermarsi. Nella realtà, esistono numerose cause di "perdita" di tempo produttivo.</p>
+                                </div>
+                            </div>
+
+                            <h5>Le principali cause di inefficienza</h5>
+                            <div class="table-container">
+                                <table>
+                                    <thead><tr><th>Causa</th><th>Descrizione</th><th>Incidenza tipica</th></tr></thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Setup/Attrezzaggio</strong></td>
+                                            <td>Tempo per preparare il macchinario al cambio lavorazione (cambio utensili, regolazioni, carico materiali)</td>
+                                            <td>5-10%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Manutenzione ordinaria</strong></td>
+                                            <td>Pulizia, lubrificazione, controlli periodici programmati</td>
+                                            <td>2-4%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Guasti e fermi macchina</strong></td>
+                                            <td>Rotture impreviste, attesa ricambi, interventi tecnici</td>
+                                            <td>3-6%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Pause fisiologiche</strong></td>
+                                            <td>Pause caffè, bagno, riposo obbligatorio per legge</td>
+                                            <td>3-5%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Attese</strong></td>
+                                            <td>Mancanza materiali, attesa istruzioni, colli di bottiglia a monte</td>
+                                            <td>2-5%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Scarti e rilavorazioni</strong></td>
+                                            <td>Tempo perso per produrre pezzi difettosi da rifare</td>
+                                            <td>1-3%</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Formazione</strong></td>
+                                            <td>Tempo dedicato all'addestramento di nuovi operatori</td>
+                                            <td>0-2%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="formula-box">
+                                <div class="formula-label">Calcolo dell'efficienza</div>
+                                <div class="formula-content">Efficienza = Ore effettivamente lavorate su commesse ÷ Ore teoriche disponibili</div>
+                            </div>
+
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-chart-pie"></i></div>
+                                <div>
+                                    <strong>Valori tipici di efficienza per settore</strong>
+                                    <ul style="margin-top: 10px;">
+                                        <li><strong>Produzioni di serie automatizzate:</strong> 85-90%</li>
+                                        <li><strong>Lavorazioni meccaniche tradizionali:</strong> 75-85%</li>
+                                        <li><strong>Produzioni su commessa/prototipi:</strong> 65-75%</li>
+                                        <li><strong>Assemblaggio manuale:</strong> 80-88%</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p><strong>Conseguenza pratica:</strong> Usare un'efficienza realistica (non ottimistica) nel calcolo del tasso orario garantisce di recuperare effettivamente tutti i costi attraverso le commesse.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 30px;"><i class="fas fa-cogs" style="color: var(--primary-color);"></i> Applicazione pratica</h4>
+
+                <!-- Domanda 6 -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon">6</div>
+                        <span class="accordion-title">Se l'efficienza scende dall'80% al 70%, cosa succede al tasso orario?</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="info-box warning">
+                                <div class="info-box-icon"><i class="fas fa-arrow-up"></i></div>
+                                <div>
+                                    <strong>Il tasso orario AUMENTA!</strong>
+                                    <p>Se l'efficienza diminuisce, le ore effettive diminuiscono, ma i costi fissi del centro rimangono invariati. Quindi ogni ora "costa" di più.</p>
+                                </div>
+                            </div>
+
+                            <h5>Calcolo numerico</h5>
+                            <div class="code-block"><pre>
+SITUAZIONE INIZIALE (Efficienza 80%)
+├── Ore teoriche: 2.640
+├── Ore effettive: 2.640 × 80% = 2.112
+├── Costi CDC: €44.000
+└── Tasso orario: €44.000 ÷ 2.112 = €20,83/ora
+
+NUOVA SITUAZIONE (Efficienza 70%)
+├── Ore teoriche: 2.640 (invariate)
+├── Ore effettive: 2.640 × 70% = 1.848
+├── Costi CDC: €44.000 (invariati)
+└── Tasso orario: €44.000 ÷ 1.848 = €23,81/ora
+
+VARIAZIONE: +€2,98/ora (+14,3%)</pre>
+                            </div>
+
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-lightbulb"></i></div>
+                                <div>
+                                    <strong>Regola generale</strong>
+                                    <p>La variazione del tasso orario è <strong>inversamente proporzionale</strong> alla variazione dell'efficienza:</p>
+                                    <ul style="margin-top: 10px;">
+                                        <li>Efficienza da 80% a 70% = riduzione del 12,5%</li>
+                                        <li>Tasso orario aumenta del 14,3% (= 80/70 - 1)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-euro-sign"></i></div>
+                                <div>
+                                    <strong>Impatto sulla commessa</strong>
+                                    <p>Una commessa che richiede 10 ore di Foratura:</p>
+                                    <ul style="margin-top: 10px;">
+                                        <li>Con efficienza 80%: 10 × €20,83 = <strong>€208,30</strong></li>
+                                        <li>Con efficienza 70%: 10 × €23,81 = <strong>€238,10</strong></li>
+                                        <li>Differenza: <strong>+€29,80</strong> per commessa</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domanda 7 -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon">7</div>
+                        <span class="accordion-title">Se raddoppio la quantità del lotto, come cambia il costo unitario?</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-chart-line"></i></div>
+                                <div>
+                                    <strong>Dipende dalla natura dei costi!</strong>
+                                    <p>Il costo unitario non si dimezza automaticamente. Bisogna distinguere tra costi che variano con la quantità e costi che rimangono fissi per lotto.</p>
+                                </div>
+                            </div>
+
+                            <h5>Analisi per tipologia di costo</h5>
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Tipo di costo</th>
+                                            <th>Comportamento</th>
+                                            <th>Effetto sul costo unitario</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Materiali diretti</strong></td>
+                                            <td>Raddoppiano (proporzionali alla quantità)</td>
+                                            <td>Invariato</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Lavorazioni esterne</strong></td>
+                                            <td>Raddoppiano (proporzionali)</td>
+                                            <td>Invariato</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Tempo macchina</strong></td>
+                                            <td>Raddoppia (proporzionale)</td>
+                                            <td>Invariato</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Setup/Attrezzaggio</strong></td>
+                                            <td>Fisso per lotto (si fa una volta sola)</td>
+                                            <td><strong>Si dimezza!</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Costi amministrativi</strong></td>
+                                            <td>Fissi per commessa (una fattura, un ordine)</td>
+                                            <td><strong>Si dimezza!</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-calculator"></i></div>
+                                <div>
+                                    <strong>Esempio numerico</strong>
+                                    <p><strong>Lotto da 100 pezzi:</strong></p>
+                                    <ul>
+                                        <li>Materiali: 100 × €5 = €500</li>
+                                        <li>Lavorazione: 100 × €3 = €300</li>
+                                        <li>Setup (fisso): €200</li>
+                                        <li>Amministrazione (fisso): €50</li>
+                                        <li><strong>Totale: €1.050 → Costo unitario: €10,50</strong></li>
+                                    </ul>
+                                    <p style="margin-top: 15px;"><strong>Lotto da 200 pezzi:</strong></p>
+                                    <ul>
+                                        <li>Materiali: 200 × €5 = €1.000</li>
+                                        <li>Lavorazione: 200 × €3 = €600</li>
+                                        <li>Setup (fisso): €200</li>
+                                        <li>Amministrazione (fisso): €50</li>
+                                        <li><strong>Totale: €1.850 → Costo unitario: €9,25</strong></li>
+                                    </ul>
+                                    <p style="margin-top: 15px; padding: 10px; background: rgba(184,41,61,0.1); border-radius: 6px;">
+                                        <strong>Il costo unitario scende del 12%</strong>, non del 50%! Solo i costi fissi per lotto (€250) si "spalmano" su più unità.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <p><strong>Implicazione commerciale:</strong> Questo spiega perché si possono offrire sconti quantità: il risparmio sui costi fissi per lotto può essere condiviso con il cliente.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domanda 8 -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon">8</div>
+                        <span class="accordion-title">Il costo dell'energia aumenta del 20%. Quali voci cambiano (base, aggiuntivo, entrambe)?</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="info-box warning">
+                                <div class="info-box-icon"><i class="fas fa-bolt"></i></div>
+                                <div>
+                                    <strong>Cambiano ENTRAMBE le voci!</strong>
+                                    <p>L'aumento del costo dell'energia (€/kWh) impatta sia il consumo di base che quello aggiuntivo, perché entrambi sono calcolati come: kWh × €/kWh.</p>
+                                </div>
+                            </div>
+
+                            <h5>Impatto sul Consumo di Base</h5>
+                            <ul>
+                                <li>Il consumo di base (kWh/anno) rimane invariato</li>
+                                <li>Ma il costo aumenta del 20% perché il prezzo €/kWh è aumentato</li>
+                                <li><strong>Effetto:</strong> aumenta il costo del CDC → aumenta il tasso orario</li>
+                            </ul>
+
+                            <h5>Impatto sul Consumo Aggiuntivo</h5>
+                            <ul>
+                                <li>Il consumo aggiuntivo (kWh/ora di lavorazione) rimane invariato</li>
+                                <li>Ma il costo per kWh è aumentato del 20%</li>
+                                <li><strong>Effetto:</strong> aumenta il costo variabile della commessa</li>
+                            </ul>
+
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-calculator"></i></div>
+                                <div>
+                                    <strong>Esempio: Macchinario 1</strong>
+                                    <p>Prezzo energia: da €0,25/kWh a €0,30/kWh (+20%)</p>
+                                    <p style="margin-top: 15px;"><strong>Consumo di base:</strong></p>
+                                    <ul>
+                                        <li>Consumo annuo: 132.480 kWh</li>
+                                        <li>Prima: 132.480 × €0,25 = €33.120</li>
+                                        <li>Dopo: 132.480 × €0,30 = €39.744</li>
+                                        <li>Differenza: <strong>+€6.624/anno</strong> → impatta il tasso orario</li>
+                                    </ul>
+                                    <p style="margin-top: 15px;"><strong>Consumo aggiuntivo (per commessa da 2 ore):</strong></p>
+                                    <ul>
+                                        <li>Consumo: 2h × 22 kWh/h = 44 kWh</li>
+                                        <li>Prima: 44 × €0,25 = €11,00</li>
+                                        <li>Dopo: 44 × €0,30 = €13,20</li>
+                                        <li>Differenza: <strong>+€2,20/commessa</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p><strong>Conclusione:</strong> Un aumento del costo energia ha un <strong>doppio effetto</strong> sul costo della commessa: aumenta sia il tasso orario (attraverso i costi di base) sia i costi variabili diretti (consumi aggiuntivi).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domanda 9 -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon">9</div>
+                        <span class="accordion-title">Un cliente chiede uno sconto del 15%. Quale livello di costo devo almeno coprire?</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-balance-scale"></i></div>
+                                <div>
+                                    <strong>Dipende dall'orizzonte temporale della decisione!</strong>
+                                    <p>La risposta varia a seconda che si tratti di una decisione di breve o di lungo periodo, e dalla situazione di saturazione della capacità produttiva.</p>
+                                </div>
+                            </div>
+
+                            <h5>Scenario 1: Capacità produttiva non satura (breve periodo)</h5>
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-check-circle" style="color: var(--success-color);"></i></div>
+                                <div>
+                                    <strong>Basta coprire i COSTI VARIABILI</strong>
+                                    <p>Se ho capacità inutilizzata, accettare l'ordine scontato è conveniente purché il prezzo sia superiore ai costi variabili (materiali, lavorazioni esterne, energia aggiuntiva).</p>
+                                    <p style="margin-top: 10px;"><strong>Logica:</strong> I costi fissi li sostengo comunque. Ogni euro sopra i costi variabili è un contributo positivo alla copertura dei costi fissi.</p>
+                                </div>
+                            </div>
+
+                            <h5>Scenario 2: Capacità produttiva satura</h5>
+                            <div class="info-box warning">
+                                <div class="info-box-icon"><i class="fas fa-times-circle"></i></div>
+                                <div>
+                                    <strong>Devo coprire almeno il COSTO INDUSTRIALE</strong>
+                                    <p>Se accettare questo ordine significa rinunciare a un altro ordine a prezzo pieno, devo coprire anche i costi fissi allocati (industriali), altrimenti ci rimetto.</p>
+                                </div>
+                            </div>
+
+                            <h5>Scenario 3: Decisione di lungo periodo</h5>
+                            <div class="info-box warning">
+                                <div class="info-box-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                                <div>
+                                    <strong>Devo coprire il COSTO PIENO</strong>
+                                    <p>Se lo sconto diventa strutturale (listino, contratto quadro), nel lungo periodo devo coprire tutti i costi, inclusi quelli generali e amministrativi, altrimenti l'azienda non è sostenibile.</p>
+                                </div>
+                            </div>
+
+                            <h5>Esempio decisionale</h5>
+                            <div class="code-block"><pre>
+COSTO DELLA COMMESSA
+├── Costi variabili:        €100  ← Minimo assoluto (breve periodo, capacità libera)
+├── Costi fissi industriali: €80
+│   └── COSTO INDUSTRIALE:  €180  ← Minimo se capacità satura
+├── Costi generali:          €40
+│   └── COSTO PIENO:        €220  ← Minimo per sostenibilità lungo periodo
+
+PREZZO ORIGINALE: €300
+PREZZO SCONTATO (-15%): €255
+
+ANALISI:
+✓ €255 > €220 (costo pieno) → OK anche nel lungo periodo
+✓ €255 > €180 (costo industriale) → OK anche a capacità satura
+✓ €255 > €100 (costi variabili) → OK nel breve periodo
+
+MARGINE RESIDUO: €255 - €220 = €35 (11,6% del costo pieno)</pre>
+                            </div>
+
+                            <p><strong>Regola pratica:</strong> Verificare sempre che il prezzo scontato sia almeno superiore al costo pieno per garantire la redditività. Accettare prezzi sotto il costo pieno solo per ordini marginali e temporanei.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Domanda 10 -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-icon">10</div>
+                        <span class="accordion-title">Perché per il pricing è meglio usare l'ammortamento figurativo?</span>
+                        <i class="fas fa-chevron-down accordion-arrow"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <div class="info-box theory">
+                                <div class="info-box-icon"><i class="fas fa-bullseye"></i></div>
+                                <div>
+                                    <strong>Il pricing deve guardare al futuro, non al passato</strong>
+                                    <p>L'ammortamento figurativo riflette il <strong>costo economico reale</strong> di utilizzo del bene, mentre quello effettivo riflette solo il costo storico di acquisto.</p>
+                                </div>
+                            </div>
+
+                            <h5>Tre motivi fondamentali</h5>
+
+                            <h5>1. Garantire la capacità di sostituzione</h5>
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-sync-alt"></i></div>
+                                <div>
+                                    <p>Se baso il prezzo sull'ammortamento storico di un macchinario pagato €100.000 dieci anni fa, accumulo €10.000/anno. Ma quando dovrò sostituirlo, costerà €150.000: mi mancheranno €50.000!</p>
+                                    <p style="margin-top: 10px;">Con l'ammortamento figurativo (€150.000 ÷ vita residua), i prezzi di vendita "accumulano" risorse sufficienti per il rimpiazzo.</p>
+                                </div>
+                            </div>
+
+                            <h5>2. Confrontabilità con i concorrenti</h5>
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-users"></i></div>
+                                <div>
+                                    <p>Un concorrente che ha appena acquistato lo stesso macchinario nuovo avrà ammortamenti più alti. Se io uso l'ammortamento storico (basso perché il bene è vecchio), avrò costi apparentemente più bassi e potrei:</p>
+                                    <ul style="margin-top: 10px;">
+                                        <li>Fare prezzi troppo bassi pensando di avere margine</li>
+                                        <li>Non capire perché il concorrente ha prezzi più alti</li>
+                                        <li>Illudermi di essere più efficiente quando in realtà ho solo beni più vecchi</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h5>3. Decisioni make-or-buy corrette</h5>
+                            <div class="info-box example">
+                                <div class="info-box-icon"><i class="fas fa-balance-scale-left"></i></div>
+                                <div>
+                                    <p>Se devo decidere se produrre internamente o acquistare da un fornitore, devo confrontare il costo interno con il prezzo del fornitore.</p>
+                                    <p style="margin-top: 10px;">Usando l'ammortamento storico (basso), il costo interno sembrerà conveniente. Ma è un'illusione: il fornitore ha costi reali basati su macchinari a prezzi di oggi. Se il mio macchinario si rompe, dovrò comprarne uno nuovo a prezzo di oggi.</p>
+                                </div>
+                            </div>
+
+                            <div class="table-container">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Aspetto</th>
+                                            <th>Ammortamento Effettivo</th>
+                                            <th>Ammortamento Figurativo</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Orientamento</strong></td>
+                                            <td>Al passato (costo storico)</td>
+                                            <td>Al futuro (costo di rimpiazzo)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Uso corretto</strong></td>
+                                            <td>Bilancio, imposte</td>
+                                            <td>Pricing, decisioni gestionali</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Rischio se usato per pricing</strong></td>
+                                            <td>Sottostima costi, prezzi troppo bassi</td>
+                                            <td>Nessuno (valore appropriato)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="info-box warning">
+                                <div class="info-box-icon"><i class="fas fa-lightbulb"></i></div>
+                                <div>
+                                    <strong>Regola d'oro</strong>
+                                    <p><strong>Per il bilancio:</strong> ammortamento effettivo (obbligatorio per legge).</p>
+                                    <p><strong>Per le decisioni:</strong> ammortamento figurativo (per vedere la realtà economica).</p>
+                                    <p style="margin-top: 10px;">È per questo che nel file Excel esistono due colonne separate: "IMPORTO PROGRAMMA ECONOMICO" e "IMPORTO ANALISI COSTI".</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer style="text-align: center; padding: 40px; border-top: 2px solid var(--border-color); margin-top: 50px;">
+                <img src="Immagini/logo saf.png" alt="SAF" style="height: 100px; margin-bottom: 20px; background: white; border-radius: 12px; padding: 10px; box-shadow: var(--shadow);">
+                <p style="font-size: 1.2rem; font-weight: 600;">SAF - Scuola di Alta Formazione</p>
+                <p style="font-size: 1.1rem;">Controllo di Gestione - Edizione IX 2026</p>
+                <p style="margin-top: 15px;">
+                    <a href="https://www.linkedin.com/in/davidbianconi/" target="_blank" style="color: var(--primary-color); text-decoration: none; font-size: 1.1rem;">
+                        <i class="fab fa-linkedin"></i> Dott. David Bianconi
+                    </a>
+                </p>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Scroll to Top -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Accordion
+        function toggleAccordion(header) {
+            header.classList.toggle('active');
+            header.nextElementSibling.classList.toggle('open');
+        }
+
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            document.getElementById('progressBar').style.width = (winScroll / height * 100) + '%';
+            document.getElementById('scrollTop').classList.toggle('visible', winScroll > 500);
+            updateActiveNavLink();
+        });
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        function updateActiveNavLink() {
+            const sections = document.querySelectorAll('section[id]');
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 150) current = s.id;
+            });
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+            });
+        }
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                document.getElementById(link.getAttribute('href').substring(1))?.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
